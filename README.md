@@ -1,40 +1,47 @@
-# Selma Search Engine
+# Ask the files
 
-## Implementation Workflow
+Ask a question in plain words and get an answer taken from your own documents.
 
-```mermaid
-graph TD
-    A[Raw Data Ingestion] --> B[Text Pre-processing]
-    B --> C[Recursive Chunking]
-    C --> D[Vector Embedding Process]
-    D --> E[Persistent Stoselma_datae]
-    E --> F[Query Processor]
-    F --> G[Context Retrieval]
-    G --> H[Response Orchestrator]
+<img src=".github/assets/poster.svg" width="100%" alt="Ask the files. Ask a question in plain words and get an answer taken from your own documents. The documents are cut into small pieces. The pieces closest to the question are found, then sorted again. The answer is written from those pieces only.">
+
+## How it works
+
+1. The documents are cut into small pieces.
+2. The pieces closest to the question are found, then sorted again.
+3. The answer is written from those pieces only.
+
+## What is inside
+
+- Reads several file formats
+- Search with bge-m3 vectors in Chroma, second sort with FlashRank
+- Command line, Streamlit page and web interface
+- Evaluation script
+
+## Good to know
+
+You need a key for the language model. The default is GLM-4 Flash.
+
+## Run it
+
+```bash
+pip install -r search_engine/requirements.txt
+python search_engine/main.py --help
+
+# web interface
+npm install
+npm run dev        # http://localhost:3000
 ```
 
-## System Architecture
+These commands come from the project files. They have not been tested again for this page.
 
-```mermaid
-sequenceDiagram
-    participant User
-    participant App as Front-End / API
-    participant Search as Data Hub
-    participant Stoselma_datae as Vector Store
+## Built with
 
-    User->>App: Input Search Query
-    App->>Search: Trigger Request
-    Search->>Stoselma_datae: Perform Similarity Search
-    Stoselma_datae-->>Search: Context Candidates
-    Search->>Search: Re-rank Results
-    Search-->>App: Consolidated Context
-    App-->>User: Final Structured Response
-```
+Python, LangChain, Chroma, FlashRank, Next.js.
 
-## Core Deployment Pipeline
+## Licence
 
-1. **Environment Setup**: Define metadata and secure access configurations.
-2. **Data Integration**: Source material ingestion from diverse formats (PDFs, TXT, JSON).
-3. **Indexing Cycle**: Tokenization, embedding generation, and vector persistence.
-4. **Service Exposure**: Deploy API endpoints and user interface.
-5. **Quality Assurance**: Automated validation of output relevance and throughput metrics.
+See [LICENSE](LICENSE).
+
+---
+
+Made by [Selma Haci](https://github.com/selmahacii).
